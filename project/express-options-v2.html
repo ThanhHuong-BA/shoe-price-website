@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Express Section Options v2 — Big Time Badges</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <style>* { margin:0; padding:0; box-sizing:border-box; } body { font-family:'Montserrat',sans-serif; }</style>
+</head>
+<body>
+<script type="text/babel">
+
+const CTA = ({ bg='#FFBB00', color='#1A1410' }) => (
+  <a style={{ display:'inline-flex', alignItems:'center', gap:8, background:bg, color, fontFamily:"'Montserrat',sans-serif", fontSize:12, fontWeight:800, letterSpacing:'1.5px', padding:'12px 24px', borderRadius:8, textDecoration:'none', textTransform:'uppercase', whiteSpace:'nowrap', flexShrink:0 }}>
+    <svg width="17" height="17" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3,18 Q3,6 12,6 Q21,6 21,18"/><rect x="0" y="16" width="6" height="8" rx="3"/><rect x="18" y="16" width="6" height="8" rx="3"/></svg>
+    LIÊN HỆ TƯ VẤN
+  </a>
+);
+
+/* ── OPTION F: 3 big pill badges inline ── */
+function OptionF() {
+  return (
+    <div style={{ width:'100%', background:'#0A0A0A', borderRadius:16, border:'1px solid #222', padding:'28px 32px', display:'flex', alignItems:'center', gap:32 }}>
+      <div style={{ flex:1 }}>
+        <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:22, fontWeight:700, color:'#fff', letterSpacing:'2px', marginBottom:14 }}>CẦN XỬ LÝ GẤP HƠN?</div>
+        {/* Big inline badges */}
+        <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:14, flexWrap:'wrap' }}>
+          {[['8H','Siêu tốc'],['24H','Nhanh'],['48H','Tiêu chuẩn']].map(([t,l]) => (
+            <div key={t} style={{ display:'inline-flex', alignItems:'center', gap:7, background:'#FFBB00', borderRadius:8, padding:'8px 16px' }}>
+              <span style={{ fontFamily:"'Oswald',sans-serif", fontSize:28, fontWeight:700, color:'#1A1410', lineHeight:1 }}>{t}</span>
+              <span style={{ fontSize:11, fontWeight:600, color:'#3A2800', lineHeight:1.2 }}>{l}</span>
+            </div>
+          ))}
+        </div>
+        <p style={{ fontSize:12.5, color:'#999', fontWeight:500, lineHeight:1.6 }}>Liên hệ để được kỹ thuật viên tư vấn gói phù hợp ngay hôm nay.</p>
+      </div>
+      <CTA bg='#FFBB00' color='#1A1410'/>
+    </div>
+  );
+}
+
+/* ── OPTION G: 3 big dark cards side by side ── */
+function OptionG() {
+  return (
+    <div style={{ width:'100%', background:'#0A0A0A', borderRadius:16, border:'1px solid #222', padding:'28px 32px' }}>
+      <div style={{ display:'flex', alignItems:'flex-start', gap:24 }}>
+        {/* Left text */}
+        <div style={{ flex:1 }}>
+          <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:22, fontWeight:700, color:'#fff', letterSpacing:'2px', marginBottom:8 }}>CẦN XỬ LÝ GẤP HƠN?</div>
+          <p style={{ fontSize:12.5, color:'#999', fontWeight:500, lineHeight:1.6, marginBottom:16 }}>Chúng tôi xử lý nhanh theo 3 khung giờ. Chọn gói phù hợp với lịch của bạn.</p>
+          <CTA bg='#FFBB00' color='#1A1410'/>
+        </div>
+        {/* Right: 3 time cards */}
+        <div style={{ display:'flex', gap:10 }}>
+          {[['8H','Siêu tốc','#FFBB00'],['24H','Nhanh','#FFBB00'],['48H','Tiêu chuẩn','#FFBB00']].map(([t,l,c]) => (
+            <div key={t} style={{ background:'#181818', border:`1.5px solid rgba(255,187,0,0.25)`, borderRadius:10, padding:'16px 18px', textAlign:'center', minWidth:80 }}>
+              <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:36, fontWeight:700, color:c, lineHeight:1 }}>{t}</div>
+              <div style={{ fontSize:10, color:'#777', fontWeight:600, marginTop:5, textTransform:'uppercase', letterSpacing:'0.8px' }}>{l}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── OPTION H: Full yellow, oversized time row ── */
+function OptionH() {
+  return (
+    <div style={{ width:'100%', background:'#FFBB00', borderRadius:16, padding:'28px 32px' }}>
+      <div style={{ display:'flex', alignItems:'center', gap:32 }}>
+        <div style={{ flex:1 }}>
+          <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:14, fontWeight:700, color:'#7A4A00', letterSpacing:'3px', textTransform:'uppercase', marginBottom:4 }}>Dịch vụ Express</div>
+          <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:26, fontWeight:700, color:'#1A1410', letterSpacing:'1px', marginBottom:12 }}>CẦN XỬ LÝ GẤP HƠN?</div>
+          {/* Oversized time row */}
+          <div style={{ display:'flex', alignItems:'baseline', gap:16, marginBottom:12 }}>
+            {['8H','24H','48H'].map((t,i) => (
+              <div key={t} style={{ display:'flex', alignItems:'baseline', gap:4 }}>
+                <span style={{ fontFamily:"'Oswald',sans-serif", fontSize:44, fontWeight:700, color:'#1A1410', lineHeight:1 }}>{t}</span>
+                {i < 2 && <span style={{ fontSize:20, color:'rgba(26,20,16,0.3)', fontWeight:300 }}>·</span>}
+              </div>
+            ))}
+          </div>
+          <p style={{ fontSize:12.5, color:'#5A3A00', fontWeight:500, lineHeight:1.6 }}>Tùy theo nhu cầu của bạn. Liên hệ để được tư vấn ngay.</p>
+        </div>
+        <a style={{ display:'inline-flex', alignItems:'center', gap:8, background:'#1A1410', color:'#FFBB00', fontSize:12, fontWeight:800, letterSpacing:'1.5px', padding:'12px 24px', borderRadius:8, textDecoration:'none', textTransform:'uppercase', whiteSpace:'nowrap', flexShrink:0 }}>
+          <svg width="17" height="17" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3,18 Q3,6 12,6 Q21,6 21,18"/><rect x="0" y="16" width="6" height="8" rx="3"/><rect x="18" y="16" width="6" height="8" rx="3"/></svg>
+          LIÊN HỆ TƯ VẤN
+        </a>
+      </div>
+    </div>
+  );
+}
+
+/* ── OPTION I: Centered, time badges as hero ── */
+function OptionI() {
+  return (
+    <div style={{ width:'100%', background:'#0A0A0A', borderRadius:16, border:'1px solid #222', padding:'32px', textAlign:'center' }}>
+      <div style={{ fontSize:11, fontWeight:700, color:'#FFBB00', letterSpacing:'3px', textTransform:'uppercase', marginBottom:8 }}>— Dịch vụ Express —</div>
+      <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:26, fontWeight:700, color:'#fff', letterSpacing:'2px', marginBottom:20 }}>CẦN XỬ LÝ GẤP HƠN?</div>
+      {/* Hero time badges */}
+      <div style={{ display:'flex', justifyContent:'center', gap:12, marginBottom:20 }}>
+        {[['8H','Siêu tốc'],['24H','Nhanh'],['48H','Tiêu chuẩn']].map(([t,l]) => (
+          <div key={t} style={{ background:'linear-gradient(135deg,#1A1200,#2A1E00)', border:'1.5px solid rgba(255,187,0,0.3)', borderRadius:12, padding:'18px 28px', textAlign:'center' }}>
+            <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:48, fontWeight:700, color:'#FFBB00', lineHeight:1 }}>{t}</div>
+            <div style={{ fontSize:10, color:'#888', fontWeight:600, marginTop:6, letterSpacing:'1px', textTransform:'uppercase' }}>{l}</div>
+          </div>
+        ))}
+      </div>
+      <p style={{ fontSize:13, color:'#aaa', fontWeight:500, marginBottom:20, lineHeight:1.6 }}>Liên hệ để được kỹ thuật viên tư vấn gói phù hợp ngay hôm nay.</p>
+      <CTA bg='#FFBB00' color='#1A1410'/>
+    </div>
+  );
+}
+
+/* ── OPTION J: Horizontal timeline — Yellow bg, dark cards nổi bật ── */
+function OptionJ() {
+  return (
+    <div style={{ width:'100%', background:'#FFBB00', borderRadius:16, padding:'28px 32px' }}>
+      <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:20 }}>
+        <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:22, fontWeight:700, color:'#1A1410', letterSpacing:'2px' }}>CẦN XỬ LÝ GẤP HƠN?</div>
+        <a style={{ display:'inline-flex', alignItems:'center', gap:8, background:'rgb(255,255,255)', color:'rgb(26,20,16)', fontFamily:"'Montserrat',sans-serif", fontSize:12, fontWeight:800, letterSpacing:'1.5px', padding:'12px 24px', borderRadius:8, textDecoration:'none', textTransform:'uppercase', whiteSpace:'nowrap', flexShrink:0 }}>
+          <svg width="17" height="17" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3,18 Q3,6 12,6 Q21,6 21,18"/><rect x="0" y="16" width="6" height="8" rx="3"/><rect x="18" y="16" width="6" height="8" rx="3"/></svg>
+          LIÊN HỆ TƯ VẤN
+        </a>
+      </div>
+      {/* Timeline */}
+      <div style={{ display:'flex', alignItems:'center', gap:0 }}>
+        {[['8H','Siêu tốc'],['24H','Nhanh'],['48H','Tiêu chuẩn']].map(([t,l], i) => (
+          <div key={t} style={{ flex:1, display:'flex', alignItems:'center' }}>
+            <div style={{ flex:1, background:'#1A1410', borderRadius:10, padding:'14px 20px', display:'flex', alignItems:'center', justifyContent:'space-between', gap:12 }}>
+              <div>
+                <div style={{ fontSize:10, color:'rgba(255,187,0,0.5)', fontWeight:600, letterSpacing:'0.8px', textTransform:'uppercase', whiteSpace:'nowrap' }}>Xử lý trong</div>
+                <div style={{ fontSize:12, color:'#fff', fontWeight:600, marginTop:2 }}>{l}</div>
+              </div>
+              <span style={{ fontFamily:"'Oswald',sans-serif", fontSize:38, fontWeight:700, color:'#FFBB00', lineHeight:1 }}>{t}</span>
+            </div>
+            {i < 2 && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(26,20,16,0.4)" strokeWidth="2.5" strokeLinecap="round" style={{flexShrink:0, margin:'0 6px'}}><polyline points="9,18 15,12 9,6"/></svg>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ── OPTION J2: Horizontal timeline — Yellow background ── */
+function OptionJ2() {
+  return (
+    <div style={{ width:'100%', background:'#FFBB00', borderRadius:16, padding:'28px 32px' }}>
+      <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:20 }}>
+        <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:22, fontWeight:700, color:'#1A1410', letterSpacing:'2px' }}>CẦN XỬ LÝ GẤP HƠN?</div>
+        <a style={{ display:'inline-flex', alignItems:'center', gap:8, background:'#1A1410', color:'#FFBB00', fontSize:12, fontWeight:800, letterSpacing:'1.5px', padding:'12px 24px', borderRadius:8, textDecoration:'none', textTransform:'uppercase', whiteSpace:'nowrap', flexShrink:0 }}>
+          <svg width="17" height="17" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3,18 Q3,6 12,6 Q21,6 21,18"/><rect x="0" y="16" width="6" height="8" rx="3"/><rect x="18" y="16" width="6" height="8" rx="3"/></svg>
+          LIÊN HỆ TƯ VẤN
+        </a>
+      </div>
+      {/* Timeline */}
+      <div style={{ display:'flex', alignItems:'center', gap:0 }}>
+        {[['8H','Siêu tốc','rgba(0,0,0,0.08)','rgba(0,0,0,0.15)','#1A1410'],['24H','Nhanh','rgba(0,0,0,0.06)','rgba(0,0,0,0.12)','#1A1410'],['48H','Tiêu chuẩn','rgba(0,0,0,0.04)','rgba(0,0,0,0.10)','#1A1410']].map(([t,l,bg,border,tc], i) => (
+          <div key={t} style={{ flex:1, display:'flex', alignItems:'center' }}>
+            <div style={{ flex:1, background:bg, border:`1.5px solid ${border}`, borderRadius:10, padding:'14px 20px', display:'flex', alignItems:'center', gap:12 }}>
+              <span style={{ fontFamily:"'Oswald',sans-serif", fontSize:38, fontWeight:700, color:tc, lineHeight:1 }}>{t}</span>
+              <div>
+                <div style={{ fontSize:10, color:'rgba(26,20,16,0.5)', fontWeight:600, letterSpacing:'0.8px', textTransform:'uppercase' }}>Xử lý trong</div>
+                <div style={{ fontSize:12, color:'#3A2800', fontWeight:600, marginTop:2 }}>{l}</div>
+              </div>
+            </div>
+            {i < 2 && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(26,20,16,0.3)" strokeWidth="2" strokeLinecap="round" style={{flexShrink:0, margin:'0 4px'}}><polyline points="9,18 15,12 9,6"/></svg>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+/* ── OPTION J3: Yellow bg + white cards với số đen ── */
+function OptionJ3() {
+  return (
+    <div style={{ width:'100%', background:'#FFBB00', borderRadius:16, padding:'28px 32px' }}>
+      <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:20 }}>
+        <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:22, fontWeight:700, color:'#1A1410', letterSpacing:'2px' }}>CẦN XỬ LÝ GẤP HƠN?</div>
+        <a style={{ display:'inline-flex', alignItems:'center', gap:8, background:'#1A1410', color:'#FFBB00', fontFamily:"'Montserrat',sans-serif", fontSize:12, fontWeight:800, letterSpacing:'1.5px', padding:'12px 24px', borderRadius:8, textDecoration:'none', textTransform:'uppercase', whiteSpace:'nowrap', flexShrink:0 }}>
+          <svg width="17" height="17" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3,18 Q3,6 12,6 Q21,6 21,18"/><rect x="0" y="16" width="6" height="8" rx="3"/><rect x="18" y="16" width="6" height="8" rx="3"/></svg>
+          LIÊN HỆ TƯ VẤN
+        </a>
+      </div>
+      <div style={{ display:'flex', alignItems:'center', gap:0 }}>
+        {[['8H','Siêu tốc'],['24H','Nhanh'],['48H','Tiêu chuẩn']].map(([t,l], i) => (
+          <div key={t} style={{ flex:1, display:'flex', alignItems:'center' }}>
+            <div style={{ flex:1, background:'#fff', borderRadius:10, padding:'14px 20px', display:'flex', alignItems:'center', justifyContent:'space-between', gap:12 }}>
+              <div>
+                <div style={{ fontSize:10, color:'#aaa', fontWeight:600, letterSpacing:'0.8px', textTransform:'uppercase', whiteSpace:'nowrap' }}>Xử lý trong</div>
+                <div style={{ fontSize:12, color:'#555', fontWeight:600, marginTop:2 }}>{l}</div>
+              </div>
+              <span style={{ fontFamily:"'Oswald',sans-serif", fontSize:38, fontWeight:700, color:'#1A1410', lineHeight:1 }}>{t}</span>
+            </div>
+            {i < 2 && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(26,20,16,0.35)" strokeWidth="2.5" strokeLinecap="round" style={{flexShrink:0, margin:'0 6px'}}><polyline points="9,18 15,12 9,6"/></svg>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ── OPTION J4: Yellow bg + số cực to + text nhỏ dưới ── */
+function OptionJ4() {
+  return (
+    <div style={{ width:'100%', background:'#FFBB00', borderRadius:16, padding:'28px 32px' }}>
+      <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:20 }}>
+        <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:22, fontWeight:700, color:'#1A1410', letterSpacing:'2px' }}>CẦN XỬ LÝ GẤP HƠN?</div>
+        <a style={{ display:'inline-flex', alignItems:'center', gap:8, background:'#1A1410', color:'#FFBB00', fontFamily:"'Montserrat',sans-serif", fontSize:12, fontWeight:800, letterSpacing:'1.5px', padding:'12px 24px', borderRadius:8, textDecoration:'none', textTransform:'uppercase', whiteSpace:'nowrap', flexShrink:0 }}>
+          <svg width="17" height="17" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3,18 Q3,6 12,6 Q21,6 21,18"/><rect x="0" y="16" width="6" height="8" rx="3"/><rect x="18" y="16" width="6" height="8" rx="3"/></svg>
+          LIÊN HỆ TƯ VẤN
+        </a>
+      </div>
+      <div style={{ display:'flex', alignItems:'center', gap:0 }}>
+        {[['8H','Siêu tốc'],['24H','Nhanh'],['48H','Tiêu chuẩn']].map(([t,l], i) => (
+          <div key={t} style={{ flex:1, display:'flex', alignItems:'center' }}>
+            <div style={{ flex:1, background:'rgba(0,0,0,0.12)', borderRadius:10, padding:'14px 20px', textAlign:'center' }}>
+              <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:48, fontWeight:700, color:'#1A1410', lineHeight:1 }}>{t}</div>
+              <div style={{ fontSize:11, color:'rgba(26,20,16,0.6)', fontWeight:600, marginTop:5, textTransform:'uppercase', letterSpacing:'0.8px' }}>{l}</div>
+            </div>
+            {i < 2 && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(26,20,16,0.35)" strokeWidth="2.5" strokeLinecap="round" style={{flexShrink:0, margin:'0 6px'}}><polyline points="9,18 15,12 9,6"/></svg>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ── OPTION J5: Yellow bg + bordered outline cards ── */
+function OptionJ5() {
+  return (
+    <div style={{ width:'100%', background:'#FFBB00', borderRadius:16, padding:'28px 32px' }}>
+      <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:20 }}>
+        <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:22, fontWeight:700, color:'#1A1410', letterSpacing:'2px' }}>CẦN XỬ LÝ GẤP HƠN?</div>
+        <a style={{ display:'inline-flex', alignItems:'center', gap:8, background:'#1A1410', color:'#FFBB00', fontFamily:"'Montserrat',sans-serif", fontSize:12, fontWeight:800, letterSpacing:'1.5px', padding:'12px 24px', borderRadius:8, textDecoration:'none', textTransform:'uppercase', whiteSpace:'nowrap', flexShrink:0 }}>
+          <svg width="17" height="17" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3,18 Q3,6 12,6 Q21,6 21,18"/><rect x="0" y="16" width="6" height="8" rx="3"/><rect x="18" y="16" width="6" height="8" rx="3"/></svg>
+          LIÊN HỆ TƯ VẤN
+        </a>
+      </div>
+      <div style={{ display:'flex', alignItems:'center', gap:0 }}>
+        {[['8H','Siêu tốc'],['24H','Nhanh'],['48H','Tiêu chuẩn']].map(([t,l], i) => (
+          <div key={t} style={{ flex:1, display:'flex', alignItems:'center' }}>
+            <div style={{ flex:1, background:'transparent', border:'2px solid #1A1410', borderRadius:10, padding:'14px 20px', display:'flex', alignItems:'center', gap:12 }}>
+              <span style={{ fontFamily:"'Oswald',sans-serif", fontSize:38, fontWeight:700, color:'#1A1410', lineHeight:1 }}>{t}</span>
+              <div>
+                <div style={{ fontSize:10, color:'rgba(26,20,16,0.5)', fontWeight:600, letterSpacing:'0.8px', textTransform:'uppercase' }}>Xử lý trong</div>
+                <div style={{ fontSize:12, color:'#1A1410', fontWeight:600, marginTop:2 }}>{l}</div>
+              </div>
+            </div>
+            {i < 2 && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(26,20,16,0.4)" strokeWidth="2.5" strokeLinecap="round" style={{flexShrink:0, margin:'0 6px'}}><polyline points="9,18 15,12 9,6"/></svg>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const options = [
+    { id:'j', label:'J · Yellow bg + dark cards (số vàng)', Comp: OptionJ, h: 220 },
+    { id:'j3', label:'J3 · Yellow bg + white cards (số đen)', Comp: OptionJ3, h: 220 },
+    { id:'j4', label:'J4 · Yellow bg + số 48px centered', Comp: OptionJ4, h: 220 },
+    { id:'j5', label:'J5 · Yellow bg + outline border cards', Comp: OptionJ5, h: 220 },
+    { id:'f', label:'F · Inline yellow pills', Comp: OptionF, h: 180 },
+    { id:'g', label:'G · Left text + Right 3 dark cards', Comp: OptionG, h: 200 },
+    { id:'h', label:'H · Full yellow, oversized number', Comp: OptionH, h: 200 },
+    { id:'i', label:'I · Centered hero — 48px numbers', Comp: OptionI, h: 340 },
+  ];
+
+  return (
+    <DesignCanvas>
+      <DCSection id="opts" title="Express Section v2 — Big Time Badges" subtitle="8H / 24H / 48H lớn, rõ, không thể bỏ qua">
+        {options.map(({ id, label, Comp, h }) => (
+          <DCArtboard key={id} id={id} label={label} width={700} height={h + 60}>
+            <div style={{ width:'100%', height:'100%', display:'flex', alignItems:'center', justifyContent:'center', background:'#F5F0EA', padding:20 }}>
+              <div style={{ width:'100%', maxWidth:660 }}><Comp/></div>
+            </div>
+          </DCArtboard>
+        ))}
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.body).render(<App/>);
+</script>
+</body>
+</html>

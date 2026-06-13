@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badge Color Options - Gói Chuyên Sâu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <style>* { margin:0; padding:0; box-sizing:border-box; } body { font-family:'Montserrat',sans-serif; }</style>
+</head>
+<body>
+<script type="text/babel">
+
+/* Badge shape via clip-path — matching current design */
+function Badge({ bg, color, label, border, glow }) {
+  return (
+    <div style={{
+      position: 'relative',
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: 200,
+      height: 42,
+      background: bg,
+      clipPath: 'polygon(0% 0%, 100% 0%, 100% 65%, 50% 100%, 0% 65%)',
+      border: border ? `2px solid ${border}` : 'none',
+      filter: glow ? `drop-shadow(0 3px 8px ${glow})` : 'none',
+    }}>
+      <span style={{
+        fontFamily: "'Montserrat', sans-serif",
+        fontSize: 11,
+        fontWeight: 900,
+        letterSpacing: '1.8px',
+        color: color,
+        textTransform: 'uppercase',
+        lineHeight: 1,
+      }}>{label}</span>
+    </div>
+  );
+}
+
+/* Mini card to show badge in context */
+function MiniCard({ badgeBg, badgeColor, badgeBorder, badgeGlow, optionLabel, optionDesc }) {
+  return (
+    <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:12 }}>
+      {/* Card */}
+      <div style={{
+        width: 180,
+        background: '#111',
+        borderRadius: 14,
+        overflow: 'visible',
+        border: '1px solid #2a2a2a',
+        fontFamily: "'Montserrat',sans-serif",
+        position: 'relative',
+        paddingTop: 20,
+      }}>
+        {/* Badge overlapping top */}
+        <div style={{ position:'absolute', top:0, left:'50%', transform:'translateX(-50%)', zIndex:10 }}>
+          <Badge bg={badgeBg} color={badgeColor} label="Gói 2 - Chuyên sâu" border={badgeBorder} glow={badgeGlow}/>
+        </div>
+
+        {/* Card header */}
+        <div style={{ background:'#1a1a1a', padding:'36px 15px 12px', borderBottom:'1px solid #2a2a2a' }}>
+          <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+            <div style={{ width:36, height:36, borderRadius:8, background:'#2a2a2a', border:'1px solid #333', flexShrink:0 }}/>
+            <div>
+              <div style={{ fontSize:10, fontWeight:700, color:'#fff', marginBottom:2 }}>Vệ sinh chuyên sâu</div>
+              <div style={{ fontSize:8, color:'#888', fontWeight:500 }}>Giày thể thao / da</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Card body */}
+        <div style={{ padding:'12px 15px 14px', display:'flex', flexDirection:'column', gap:7 }}>
+          {['Vệ sinh bề mặt','Khử mùi cơ bản','Tẩy trắng đế'].map(t => (
+            <div key={t} style={{ display:'flex', alignItems:'center', gap:6, fontSize:9, color:'#ccc', fontWeight:500 }}>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                <circle cx="8" cy="8" r="7" fill="#2a2a2a" stroke="#444" strokeWidth="1"/>
+                <polyline points="4.5,8.5 7,11 11.5,5.5" stroke="#FFBB00" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              {t}
+            </div>
+          ))}
+          <div style={{ fontSize:20, fontWeight:900, color:'#fff', letterSpacing:'-0.5px', marginTop:2 }}>205.000đ</div>
+          <div style={{ background:'#FFBB00', color:'#1A1410', fontSize:9, fontWeight:800, letterSpacing:'1.5px', padding:'8px 0', borderRadius:6, textAlign:'center', textTransform:'uppercase' }}>
+            Đặt dịch vụ
+          </div>
+        </div>
+      </div>
+
+      {/* Label */}
+      <div style={{ textAlign:'center' }}>
+        <div style={{ fontSize:12, fontWeight:800, color:'#1A1410', letterSpacing:'0.5px' }}>{optionLabel}</div>
+        <div style={{ fontSize:10, color:'#888', fontWeight:500, marginTop:2 }}>{optionDesc}</div>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const options = [
+    {
+      id: 'a', label: 'A · Xanh navy', desc: 'Sang trọng, chuyên nghiệp',
+      bg: '#1B2A4A', color: '#E8F0FF', border: '#2E4A80', glow: 'rgba(46,74,128,0.4)',
+    },
+    {
+      id: 'b', label: 'B · Xanh teal', desc: 'Tươi mới, hiện đại',
+      bg: '#0D6E6E', color: '#CCFAF4', border: '#0FA89E', glow: 'rgba(13,110,110,0.35)',
+    },
+    {
+      id: 'c', label: 'C · Tím than', desc: 'Cao cấp, bí ẩn',
+      bg: '#2D1B4E', color: '#E8D8FF', border: '#5A3A8A', glow: 'rgba(90,58,138,0.4)',
+    },
+    {
+      id: 'd', label: 'D · Đồng/Bronze', desc: 'Ấm, sang, phân cấp rõ',
+      bg: '#7C5230', color: '#FFE8C8', border: '#B07848', glow: 'rgba(176,120,72,0.4)',
+    },
+    {
+      id: 'e', label: 'E · Bạc/Silver', desc: 'Trung tính, tinh tế',
+      bg: 'linear-gradient(135deg,#3a3a3a,#222)', color: '#E8E8E8', border: '#555', glow: 'rgba(80,80,80,0.3)',
+    },
+    {
+      id: 'f', label: 'F · Đỏ đậm', desc: 'Nổi bật, năng động',
+      bg: '#7A1A1A', color: '#FFD0D0', border: '#A83030', glow: 'rgba(168,48,48,0.4)',
+    },
+    {
+      id: 'g', label: 'G · Olive/Xanh rêu', desc: 'Độc đáo, thiên nhiên',
+      bg: '#3A4A1A', color: '#DDEEBB', border: '#5A7030', glow: 'rgba(90,112,48,0.35)',
+    },
+    {
+      id: 'h', label: 'H · Trắng tinh', desc: 'Tối giản, sạch sẽ',
+      bg: '#F0EDE8', color: '#2A2018', border: '#D8D0C0', glow: 'rgba(200,190,170,0.3)',
+    },
+  ];
+
+  return (
+    <DesignCanvas>
+      <DCSection id="opts" title="Badge Color Options — Gói 2 Chuyên Sâu" subtitle="8 option màu sắc cho badge, hiển thị trong context card đen">
+        {options.map(o => (
+          <DCArtboard key={o.id} id={o.id} label={`${o.label} — ${o.desc}`} width={240} height={360}>
+            <div style={{ width:'100%', height:'100%', display:'flex', alignItems:'center', justifyContent:'center', background:'#F5F0EA', padding:20 }}>
+              <MiniCard
+                badgeBg={o.bg}
+                badgeColor={o.color}
+                badgeBorder={o.border}
+                badgeGlow={o.glow}
+                optionLabel={o.label}
+                optionDesc={o.desc}
+              />
+            </div>
+          </DCArtboard>
+        ))}
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.body).render(<App/>);
+</script>
+</body>
+</html>

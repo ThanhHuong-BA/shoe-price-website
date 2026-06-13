@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Repair Section Options v2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <style>* { margin:0; padding:0; box-sizing:border-box; } body { font-family:'Montserrat',sans-serif; }</style>
+</head>
+<body>
+<script type="text/babel">
+
+/* ── SVG icons — mono, stroke only ── */
+/* Dán, may, thay đế */
+const StitchIcon = ({c='currentColor',s=16}) => (
+  <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M3 17c3-3 6-3 9 0s6 3 9 0"/>
+    <path d="M3 12c3-3 6-3 9 0s6 3 9 0"/>
+    <line x1="6" y1="9" x2="6" y2="9.5"/>
+    <line x1="10" y1="8" x2="10" y2="8.5"/>
+    <line x1="14" y1="8" x2="14" y2="8.5"/>
+    <line x1="18" y1="9" x2="18" y2="9.5"/>
+    <path d="M9 5.5 Q12 2 15 5.5" />
+  </svg>
+);
+/* Phục hồi màu gốc, sơn màu mới */
+const PaintIcon = ({c='currentColor',s=16}) => (
+  <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M2 16c0 2.2 1.8 4 4 4 1.1 0 2-.4 2.7-1.1L19 8.6 15.4 5 4.8 15.3C4.1 16 3.7 17 3.7 18"/>
+    <line x1="15" y1="5" x2="19" y2="9"/>
+    <path d="M20 7l1.5-1.5a2 2 0 0 0-3-3L17 4"/>
+    <circle cx="6" cy="18" r="1.2" fill={c} stroke="none"/>
+  </svg>
+);
+/* Đánh xi */
+const ShineIcon = ({c='currentColor',s=16}) => (
+  <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/>
+    <circle cx="12" cy="12" r="4"/>
+  </svg>
+);
+/* Các dịch vụ sửa chữa chuyên nghiệp khác */
+const MoreIcon = ({c='currentColor',s=16}) => (
+  <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+    <circle cx="20" cy="4" r="1.5" fill={c} stroke="none"/>
+  </svg>
+);
+const PhoneIcon = ({c='currentColor',s=17}) => (
+  <svg width={s} height={s} viewBox="-2 -2 28 28" fill="none" stroke={c} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M3,18 Q3,6 12,6 Q21,6 21,18"/>
+    <rect x="0" y="16" width="6" height="8" rx="3"/>
+    <rect x="18" y="16" width="6" height="8" rx="3"/>
+  </svg>
+);
+const ArrowIcon = ({c='currentColor',s=16}) => (
+  <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="2" strokeLinecap="round">
+    <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+  </svg>
+);
+
+const SERVICES = [
+  { Icon: StitchIcon,  label: 'Dán, may, thay đế' },
+  { Icon: PaintIcon,   label: 'Phục hồi màu gốc, sơn màu mới' },
+  { Icon: ShineIcon,   label: 'Đánh xi' },
+  { Icon: MoreIcon,    label: 'Dịch vụ sửa chữa chuyên nghiệp khác' },
+];
+
+/* ── A: Navy #00003B — đồng bộ với Card Gói 2 ── */
+function OptionA() {
+  return (
+    <div style={{ width:'100%', background:'#00003B', borderRadius:16, padding:'24px 28px' }}>
+      <div style={{ display:'grid', gridTemplateColumns:'1fr auto', alignItems:'center', gap:'16px 20px', marginBottom:18 }}>
+        <div>
+          <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:20, fontWeight:700, color:'#FFBB00', letterSpacing:'2px', marginBottom:5 }}>SỬA CHỮA GIÀY CHUYÊN NGHIỆP</div>
+          <div style={{ fontSize:12, color:'rgba(255,255,255,0.55)', fontWeight:500 }}>Phục hồi giày về trạng thái tốt nhất</div>
+        </div>
+        <a style={{ display:'inline-flex', alignItems:'center', gap:7, background:'#FFBB00', color:'#1A1410', fontSize:11, fontWeight:800, letterSpacing:'1.5px', padding:'11px 22px', borderRadius:8, textDecoration:'none', textTransform:'uppercase', whiteSpace:'nowrap' }}>
+          <PhoneIcon c='#1A1410' s={15}/> XEM DỊCH VỤ
+        </a>
+      </div>
+      <div style={{ display:'flex', gap:10 }}>
+        {SERVICES.map(({ Icon, label }) => (
+          <div key={label} style={{ flex:1, background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:8, padding:'14px 16px', display:'flex', flexDirection:'column', gap:10 }}>
+            <Icon c='rgba(255,187,0,0.7)' s={18}/>
+            <div style={{ fontSize:12, color:'rgba(255,255,255,0.8)', fontWeight:600 }}>{label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ── B: Dark black #000 — đồng bộ với Card Gói 3 ── */
+function OptionB() {
+  return (
+    <div style={{ width:'100%', background:'#000', border:'1.5px solid #FFBB00', borderRadius:16, padding:'24px 28px' }}>
+      <div style={{ display:'grid', gridTemplateColumns:'1fr auto', alignItems:'center', gap:'16px 20px', marginBottom:18 }}>
+        <div>
+          <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:20, fontWeight:700, color:'#fff', letterSpacing:'2px', marginBottom:5 }}>SỬA CHỮA GIÀY CHUYÊN NGHIỆP</div>
+          <div style={{ fontSize:12, color:'rgba(255,255,255,0.45)', fontWeight:500 }}>Phục hồi giày về trạng thái tốt nhất</div>
+        </div>
+        <a style={{ display:'inline-flex', alignItems:'center', gap:7, background:'#FFBB00', color:'#1A1410', fontSize:11, fontWeight:800, letterSpacing:'1.5px', padding:'11px 22px', borderRadius:8, textDecoration:'none', textTransform:'uppercase', whiteSpace:'nowrap' }}>
+          <PhoneIcon c='#1A1410' s={15}/> XEM DỊCH VỤ
+        </a>
+      </div>
+      <div style={{ display:'flex', gap:10 }}>
+        {SERVICES.map(({ Icon, label }) => (
+          <div key={label} style={{ flex:1, background:'rgba(255,187,0,0.05)', border:'1px solid rgba(255,187,0,0.15)', borderRadius:8, padding:'14px 16px', display:'flex', flexDirection:'column', gap:10 }}>
+            <Icon c='rgba(255,187,0,0.6)' s={18}/>
+            <div style={{ fontSize:12, color:'rgba(255,255,255,0.75)', fontWeight:600 }}>{label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ── C: White/cream — nhẹ nhàng, phân biệt với Express vàng ── */
+function OptionC() {
+  return (
+    <div style={{ width:'100%', background:'#FEFACD', border:'1.5px solid #D4C84A', borderRadius:16, padding:'24px 28px' }}>
+      <div style={{ display:'grid', gridTemplateColumns:'1fr auto', alignItems:'center', gap:'16px 20px', marginBottom:18 }}>
+        <div>
+          <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:20, fontWeight:700, color:'#1A1410', letterSpacing:'2px', marginBottom:5 }}>SỬA CHỮA GIÀY CHUYÊN NGHIỆP</div>
+          <div style={{ fontSize:12, color:'#7A6A40', fontWeight:500 }}>Phục hồi giày về trạng thái tốt nhất</div>
+        </div>
+        <a style={{ display:'inline-flex', alignItems:'center', gap:7, background:'#1A1410', color:'#FFBB00', fontSize:11, fontWeight:800, letterSpacing:'1.5px', padding:'11px 22px', borderRadius:8, textDecoration:'none', textTransform:'uppercase', whiteSpace:'nowrap' }}>
+          <PhoneIcon c='#FFBB00' s={15}/> XEM DỊCH VỤ
+        </a>
+      </div>
+      <div style={{ display:'flex', gap:10 }}>
+        {SERVICES.map(({ Icon, label }) => (
+          <div key={label} style={{ flex:1, background:'#fff', border:'1px solid #DDD5A8', borderRadius:8, padding:'14px 16px', display:'flex', flexDirection:'column', gap:10 }}>
+            <Icon c='#8A7230' s={18}/>
+            <div style={{ fontSize:12, color:'#1A1410', fontWeight:600 }}>{label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ── D: 2-column split — trái tối, phải list dịch vụ ── */
+function OptionD() {
+  return (
+    <div style={{ width:'100%', display:'flex', borderRadius:16, overflow:'hidden', border:'1.5px solid #E0D0A0' }}>
+      {/* Left panel */}
+      <div style={{ background:'#1A1410', padding:'24px 24px', display:'flex', flexDirection:'column', justifyContent:'space-between', minWidth:260 }}>
+        <div>
+          <div style={{ fontSize:10, fontWeight:700, color:'rgba(255,187,0,0.6)', letterSpacing:'3px', textTransform:'uppercase', marginBottom:8 }}>Dịch vụ thêm</div>
+          <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:20, fontWeight:700, color:'#fff', letterSpacing:'1.5px', lineHeight:1.2, marginBottom:10 }}>SỬA CHỮA GIÀY<br/>CHUYÊN NGHIỆP</div>
+          <div style={{ fontSize:12, color:'rgba(255,255,255,0.45)', fontWeight:500, lineHeight:1.6, marginBottom:20 }}>Phục hồi giày về trạng thái tốt nhất</div>
+        </div>
+        <a style={{ display:'inline-flex', alignItems:'center', gap:7, background:'#FFBB00', color:'#1A1410', fontSize:11, fontWeight:800, letterSpacing:'1.5px', padding:'11px 18px', borderRadius:8, textDecoration:'none', textTransform:'uppercase', alignSelf:'flex-start' }}>
+          <PhoneIcon c='#1A1410' s={15}/> XEM DỊCH VỤ
+        </a>
+      </div>
+      {/* Right panel */}
+      <div style={{ flex:1, background:'#FEFACD', padding:'24px 24px', display:'flex', flexDirection:'column', justifyContent:'center', gap:12 }}>
+        {SERVICES.map(({ Icon, label }) => (
+          <div key={label} style={{ display:'flex', alignItems:'center', gap:12, padding:'10px 14px', background:'#fff', borderRadius:8, border:'1px solid #E8D870' }}>
+            <Icon c='#8A7230' s={18}/>
+            <span style={{ fontSize:13, color:'#1A1410', fontWeight:600 }}>{label}</span>
+            <ArrowIcon c='#C8B060' s={14} style={{ marginLeft:'auto' }}/>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ── E: Yellow express-style banner — đồng bộ khu vực Express ── */
+function OptionE() {
+  return (
+    <div style={{ width:'100%', background:'#FFBB00', borderRadius:16, padding:'24px 28px', display:'grid', gridTemplateAreas:'"title cta" "cards cards"', gridTemplateColumns:'1fr auto', gap:'18px 16px', alignItems:'center' }}>
+      <div style={{ gridArea:'title' }}>
+        <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:20, fontWeight:700, color:'#1A1410', letterSpacing:'2px', marginBottom:4 }}>SỬA CHỮA GIÀY CHUYÊN NGHIỆP</div>
+        <div style={{ fontSize:12, color:'rgba(26,20,16,0.55)', fontWeight:500 }}>Phục hồi giày về trạng thái tốt nhất</div>
+      </div>
+      <a style={{ gridArea:'cta', display:'inline-flex', alignItems:'center', gap:7, background:'#1A1410', color:'#FFBB00', fontSize:11, fontWeight:800, letterSpacing:'1.5px', padding:'11px 22px', borderRadius:8, textDecoration:'none', textTransform:'uppercase', whiteSpace:'nowrap' }}>
+        <PhoneIcon c='#FFBB00' s={15}/> XEM DỊCH VỤ
+      </a>
+      <div style={{ gridArea:'cards', display:'flex', gap:10 }}>
+        {SERVICES.map(({ Icon, label }) => (
+          <div key={label} style={{ flex:1, background:'#fff', borderRadius:10, padding:'14px 16px', display:'flex', flexDirection:'column', gap:10 }}>
+            <Icon c='#8A6200' s={18}/>
+            <div style={{ fontSize:12, color:'#1A1410', fontWeight:600, lineHeight:1.4 }}>{label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ── F: Numbered editorial list — Oswald số lớn, nền navy ── */
+function OptionF() {
+  return (
+    <div style={{ width:'100%', background:'#00003B', borderRadius:16, padding:'24px 28px', display:'grid', gridTemplateColumns:'1fr auto', alignItems:'start', gap:'0 20px' }}>
+      <div>
+        <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:11, fontWeight:600, color:'rgba(255,187,0,0.5)', letterSpacing:'4px', textTransform:'uppercase', marginBottom:14 }}>SỬA CHỮA GIÀY CHUYÊN NGHIỆP</div>
+        <div style={{ display:'flex', flexDirection:'column' }}>
+          {SERVICES.map(({ Icon, label }, i) => (
+            <div key={label}>
+              <div style={{ display:'flex', alignItems:'center', gap:16, padding:'12px 0' }}>
+                <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:36, fontWeight:700, color:'#FFBB00', lineHeight:1, minWidth:46, opacity: 0.9 }}>
+                  {String(i+1).padStart(2,'0')}
+                </div>
+                <div style={{ display:'flex', alignItems:'center', gap:10, flex:1 }}>
+                  <Icon c='rgba(255,187,0,0.6)' s={17}/>
+                  <span style={{ fontSize:14, color:'#F0EDE4', fontWeight:600 }}>{label}</span>
+                </div>
+                <ArrowIcon c='rgba(255,187,0,0.3)' s={14}/>
+              </div>
+              {i < SERVICES.length - 1 && <div style={{ height:1, background:'rgba(255,255,255,0.07)' }}/>}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{ display:'flex', flexDirection:'column', alignItems:'flex-end', justifyContent:'space-between', height:'100%', gap:16, paddingTop:4 }}>
+        <a style={{ display:'inline-flex', alignItems:'center', gap:7, background:'#FFBB00', color:'#1A1410', fontSize:11, fontWeight:800, letterSpacing:'1.5px', padding:'11px 18px', borderRadius:8, textDecoration:'none', textTransform:'uppercase', whiteSpace:'nowrap' }}>
+          <PhoneIcon c='#1A1410' s={15}/> XEM DỊCH VỤ
+        </a>
+      </div>
+    </div>
+  );
+}
+
+/* ── G: 2×2 grid — nền trắng, viền vàng, đồng bộ Card Gói 1 ── */
+function OptionG() {
+  return (
+    <div style={{ width:'100%', background:'#FFFFFF', border:'1.5px solid #E8D870', borderRadius:16, padding:'22px 24px' }}>
+      <div style={{ display:'grid', gridTemplateColumns:'1fr auto', alignItems:'center', gap:'0 16px', marginBottom:18 }}>
+        <div>
+          <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:20, fontWeight:700, color:'#1A1410', letterSpacing:'2px', marginBottom:4 }}>SỬA CHỮA GIÀY CHUYÊN NGHIỆP</div>
+          <div style={{ fontSize:12, color:'#7A6A40', fontWeight:500 }}>Phục hồi giày về trạng thái tốt nhất</div>
+        </div>
+        <a style={{ display:'inline-flex', alignItems:'center', gap:7, background:'#FFBB00', color:'#1A1410', fontSize:11, fontWeight:800, letterSpacing:'1.5px', padding:'11px 20px', borderRadius:8, textDecoration:'none', textTransform:'uppercase', whiteSpace:'nowrap' }}>
+          <PhoneIcon c='#1A1410' s={15}/> XEM DỊCH VỤ
+        </a>
+      </div>
+      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:10 }}>
+        {SERVICES.map(({ Icon, label }) => (
+          <div key={label} style={{ background:'#FEFACD', border:'1px solid #E8D870', borderRadius:10, padding:'16px 18px', display:'flex', alignItems:'center', gap:14 }}>
+            <div style={{ width:38, height:38, background:'#fff', border:'1px solid #DDD5A8', borderRadius:8, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
+              <Icon c='#8A7230' s={19}/>
+            </div>
+            <span style={{ fontSize:13, color:'#1A1410', fontWeight:600, lineHeight:1.35 }}>{label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ── H: Pill chips row — nền đen #000, chip vàng outlined ── */
+function OptionH() {
+  return (
+    <div style={{ width:'100%', background:'#000', border:'1.5px solid #FFBB00', borderRadius:16, padding:'28px 28px' }}>
+      <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:24, gap:16 }}>
+        <div>
+          <div style={{ fontFamily:"'Oswald',sans-serif", fontSize:22, fontWeight:700, color:'#fff', letterSpacing:'2px', lineHeight:1.1, marginBottom:5 }}>
+            SỬA CHỮA<br/>CHUYÊN NGHIỆP
+          </div>
+          <div style={{ fontSize:12, color:'rgba(255,255,255,0.4)', fontWeight:500 }}>Phục hồi giày về trạng thái tốt nhất</div>
+        </div>
+        <a style={{ display:'inline-flex', alignItems:'center', gap:7, background:'#FFBB00', color:'#1A1410', fontSize:11, fontWeight:800, letterSpacing:'1.5px', padding:'11px 20px', borderRadius:8, textDecoration:'none', textTransform:'uppercase', whiteSpace:'nowrap', flexShrink:0 }}>
+          <PhoneIcon c='#1A1410' s={15}/> XEM DỊCH VỤ
+        </a>
+      </div>
+      <div style={{ display:'flex', gap:10, flexWrap:'wrap' }}>
+        {SERVICES.map(({ Icon, label }) => (
+          <div key={label} style={{ display:'inline-flex', alignItems:'center', gap:10, border:'1px solid rgba(255,187,0,0.35)', borderRadius:100, padding:'10px 18px', background:'rgba(255,187,0,0.05)' }}>
+            <Icon c='#FFBB00' s={16}/>
+            <span style={{ fontSize:13, color:'#fff', fontWeight:600, whiteSpace:'nowrap' }}>{label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const options = [
+    { id:'a', label:'A · Navy #00003B — đồng bộ Card Gói 2', Comp: OptionA, h: 220 },
+    { id:'b', label:'B · Black #000 + viền vàng — đồng bộ Card Gói 3', Comp: OptionB, h: 220 },
+    { id:'c', label:'C · Cream #FEFACD + viền vàng — nhẹ nhàng', Comp: OptionC, h: 220 },
+    { id:'d', label:'D · Split 2 cột — trái tối, phải cream', Comp: OptionD, h: 240 },
+    { id:'e', label:'E · Yellow banner — đồng bộ khu vực Express', Comp: OptionE, h: 220 },
+    { id:'f', label:'F · Numbered editorial list — navy, số Oswald', Comp: OptionF, h: 250 },
+    { id:'g', label:'G · 2×2 grid — trắng + cream, đồng bộ Card Gói 1', Comp: OptionG, h: 240 },
+    { id:'h', label:'H · Pill chips — đen + viền vàng outlined', Comp: OptionH, h: 230 },
+  ];
+
+  return (
+    <DesignCanvas>
+      <DCSection id="opts" title="Repair Section v2 — Brand-aligned Colors" subtitle="Chỉ dùng màu trong palette: #FFBB00 · #00003B · #1A1410 · #000 · #FEFACD">
+        {options.map(({ id, label, Comp, h }) => (
+          <DCArtboard key={id} id={id} label={label} width={720} height={h + 50}>
+            <div style={{ width:'100%', height:'100%', display:'flex', alignItems:'center', justifyContent:'center', background:'#F5F0EA', padding:20 }}>
+              <div style={{ width:'100%', maxWidth:680 }}><Comp/></div>
+            </div>
+          </DCArtboard>
+        ))}
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.body).render(<App/>);
+</script>
+</body>
+</html>
